@@ -1,0 +1,23 @@
+{
+  "name": "passhub-visitor-management",
+  "version": "1.0.0",
+  "description": "Full-stack MERN Visitor Pass Management System with QR Codes, PDF Badges, and Real-time Gate Security",
+  "scripts": {
+    "start": "node backend/server.js",
+    "seed": "node backend/seed.js",
+    "server": "cd backend && npm start",
+    "client": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "mern",
+    "visitor-management",
+    "passhub",
+    "qr-code",
+    "pdf-badge",
+    "security-gate",
+    "access-control"
+  ],
+  "author": "",
+  "license": "ISC"
+}
