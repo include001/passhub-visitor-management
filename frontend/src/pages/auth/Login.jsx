@@ -42,7 +42,7 @@ const Login = () => {
       const user = await demoLogin(role);
       redirectByRole(user.role);
     } catch (err) {
-      setError('Failed to log in with demo account');
+      setError(err?.response?.data?.message || err?.message || 'Failed to log in with demo account');
     } finally {
       setLoading(false);
     }
