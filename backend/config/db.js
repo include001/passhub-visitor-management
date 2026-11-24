@@ -21,6 +21,8 @@ const connectDB = async () => {
     const { MongoMemoryServer } = require('mongodb-memory-server');
     mongodInstance = await MongoMemoryServer.create({
       instance: {
+        port: 27018,
+        ip: '127.0.0.1',
         dbName: 'visitor_pass_db',
       }
     });
@@ -28,8 +30,21 @@ const connectDB = async () => {
     await mongoose.connect(memoryUri);
     console.log(`[MongoDB] Embedded in-memory MongoDB started successfully at ${memoryUri}`);
   } catch (memoryErr) {
-    console.error('[MongoDB] Fatal: Failed to initialize in-memory database:', memoryErr);
-    process.exit(1);
+    console.warn('[MongoDB] Port 27018 unavailable, trying dynamic port fallback...', memoryErr.message);
+    try {
+      const { MongoMemoryServer } = require('mongodb-memory-server');
+      mongodInstance = await MongoMemoryServer.create({
+        instance: {
+          dbName: 'visitor_pass_db',
+        }
+      });
+      const memoryUri = mongodInstance.getUri();
+      await mongoose.connect(memoryUri);
+      console.log(`[MongoDB] Embedded in-memory MongoDB started at dynamic URI: ${memoryUri}`);
+    } catch (dynamicErr) {
+      console.error('[MongoDB] Fatal: Failed to initialize in-memory database:', dynamicErr);
+      process.exit(1);
+    }
   }
 };
 

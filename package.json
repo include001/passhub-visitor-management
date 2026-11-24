@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Full-stack MERN Visitor Pass Management System with QR Codes, PDF Badges, and Real-time Gate Security",
   "scripts": {
+    "dev": "node dev.js",
     "start": "node backend/server.js",
     "seed": "node backend/seed.js",
     "server": "cd backend && npm start",
