@@ -189,14 +189,22 @@ const Login = () => {
           </div>
 
           {/* Links */}
-          <div className="mt-6 text-center space-y-2">
-            <Link
-              to="/public/pre-register"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"
-            >
-              <UserCheck className="w-4 h-4" />
-              <span>Visiting an employee? Pre-register your visit</span>
-            </Link>
+          <div className="mt-6 text-center space-y-3">
+            <p className="text-xs text-slate-600">
+              Don't have an account yet?{' '}
+              <Link to="/register" className="font-bold text-emerald-600 hover:text-emerald-700">
+                Register here
+              </Link>
+            </p>
+            <div>
+              <Link
+                to="/public/pre-register"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-600 transition"
+              >
+                <UserCheck className="w-4 h-4 text-emerald-600" />
+                <span>Visiting an employee? Pre-register your visit</span>
+              </Link>
+            </div>
           </div>
 
         </div>

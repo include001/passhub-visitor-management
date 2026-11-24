@@ -8,6 +8,7 @@ import api from './services/api';
 
 // Pages
 import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
 import PreRegister from './pages/public/PreRegister';
 import PublicPassView from './pages/public/PublicPassView';
 
@@ -126,6 +127,7 @@ function App() {
         <Routes>
           {/* Public Routes */}
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/public/pre-register" element={<PreRegister />} />
           <Route path="/pass/:id" element={<PublicPassView />} />
 

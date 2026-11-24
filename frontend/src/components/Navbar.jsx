@@ -195,10 +195,10 @@ const Navbar = ({ onOpenNotifications, unreadCount = 0 }) => {
           ) : (
             <div className="flex items-center gap-2">
               <Link
-                to="/public/pre-register"
+                to="/register"
                 className="text-xs font-semibold text-slate-700 hover:text-emerald-600 px-3 py-1.5 rounded-lg hover:bg-slate-100 transition"
               >
-                Pre-Register
+                Register
               </Link>
               <Link
                 to="/login"
