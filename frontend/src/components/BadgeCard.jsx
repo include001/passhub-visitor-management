@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { API_BASE_URL } from '../services/api';
 import {
   Download,
   Printer,
@@ -33,7 +34,7 @@ const BadgeCard = ({ pass }) => {
   };
 
   const handleDownloadPdf = () => {
-    window.open(`/api/passes/${pass._id}/badge`, '_blank');
+    window.open(`${API_BASE_URL}/passes/${pass._id}/badge`, '_blank');
   };
 
   const isExpired = new Date() > new Date(pass.validUntil);

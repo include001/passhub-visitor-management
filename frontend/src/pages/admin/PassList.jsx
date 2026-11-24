@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../../services/api';
+import api, { API_BASE_URL } from '../../services/api';
 import {
   Ticket,
   Search,
@@ -179,7 +179,7 @@ const PassList = () => {
                       </td>
                       <td className="px-5 py-3.5 text-right whitespace-nowrap space-x-2">
                         <a
-                          href={`/api/passes/${p._id}/badge`}
+                          href={`${API_BASE_URL}/passes/${p._id}/badge`}
                           target="_blank"
                           rel="noreferrer"
                           className="px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg inline-flex items-center gap-1"

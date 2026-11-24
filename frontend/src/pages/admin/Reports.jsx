@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import api from '../../services/api';
+import api, { API_BASE_URL } from '../../services/api';
 import {
   FileText,
   Download,
@@ -55,7 +55,7 @@ const Reports = () => {
       ...(dateTo ? { dateTo } : {}),
     });
 
-    window.open(`/api/checklogs?${params.toString()}`, '_blank');
+    window.open(`${API_BASE_URL}/checklogs?${params.toString()}`, '_blank');
   };
 
   return (
